@@ -1,0 +1,20 @@
+{
+  "cli": "cyborg",
+  "workspace": "90bf1a01-c67d-4145-9ea4-793469554d7e",
+  "channels": [
+    "1711368d-a1be-4fd7-97c5-ab7dc4feabfa"
+  ],
+  "pollMs": 5000,
+  "port": 4317,
+  "agents": [
+    {
+      "id": "urutau",
+      "cyboId": "cybo_482cf74c-4143-4377-900b-d1ae4e8fa914",
+      "name": "Urutau",
+      "character": "kelly",
+      "description": "Soporte al cliente (WhatsApp de la importadora)",
+      "whatsapp": true,
+      "sprite": "urutau"
+    }
+  ]
+}

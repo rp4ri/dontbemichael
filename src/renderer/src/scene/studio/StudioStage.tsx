@@ -37,6 +37,7 @@ import { AUTHOR_MARK, AUTHOR_TITLE, AUTHOR_URL, PROGRAM_MARK, PROGRAM_TITLE, PRO
 import { family, sceneTokens, type Family } from './theme';
 import { HUB, HUB_CARD, POST_GY, cardRect, channelSpots, departmentOf, planStudio, roleOf, type PodPlan } from './layout';
 import { FLIGHT_MS, bendFor, useStudioLife } from './life';
+import { WALKER_CSS, Walkers } from './walkers';
 import { SHOW_MAILBOXES, SHOW_WHATSAPP } from '@shared/buildFeatures';
 import { whatsappHolder } from '@shared/whatsapp';
 import { ChannelBase, DECOR, Decor, Flow, Hub, MailPost, PhoneStand, Platform, Pod, PodGlow, StudioDefs, plateAt, plateWidth, type DeskState } from './StudioArt';
@@ -496,6 +497,11 @@ export const StudioStage = memo(function StudioStage({ config: initialConfig, bl
               stats={{ delegated, toYou, kept: snap.kept }} /></g> }
           ].sort((a, b) => a.depth - b.depth).map((o) => o.node)}
           {life.svg}
+          {/* Cyborg fork: full-body characters (walkers.tsx). */}
+          <style>{WALKER_CSS}</style>
+          <Walkers seatOf={seatOf}
+            posts={placed.map(({ channel: c, gx }) => ({ kind: c.kind, ownerId: c.owner?.id, gx }))}
+            podFrontOf={(id) => { const st = seatOf.get(id); return st ? st.pod.grid[1] + (st.pod.members.length <= 2 ? 0.65 : 1.2) + 0.25 : 0; }} />
         </svg>
 
         {/* The program the app is part of (owner, 2026-10-22,
